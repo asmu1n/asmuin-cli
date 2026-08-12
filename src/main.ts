@@ -20,6 +20,7 @@ const BRANCH_MAP: Record<string, string> = {
     "express-postgresql": "express-postgresql",
     "next-postgresql": "next-postgresql",
     "gin-postgresql": "gin",
+    "echo-postgresql": "echo",
 };
 
 async function main() {
