@@ -43,6 +43,25 @@
                 }
             },
             {
+                "name": "Nest.js",
+                "value": "nest",
+                "color": "red",
+                "next": {
+                    "database": {
+                        "description": "请选择使用的数据库：",
+                        "key": "database",
+                        "name": "数据库",
+                        "choices": [
+                            {
+                                "name": "PostgreSQL",
+                                "value": "postgresql",
+                                "color": "green"
+                            }
+                        ]
+                    }
+                }
+            },
+            {
                 "name": "Gin",
                 "value": "gin",
                 "color": "blue",
@@ -64,7 +83,7 @@
             {
                 "name": "Echo",
                 "value": "echo",
-                "color": "red",
+                "color": "cyan",
                 "next": {
                     "database": {
                         "description": "请选择使用的数据库：",

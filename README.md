@@ -9,19 +9,19 @@ A lightweight CLI scaffolding tool that bootstraps projects from GitHub branch-b
 ## Table of Contents
 
 - [asmuin-cli](#asmuin-cli)
-  - [Table of Contents](#table-of-contents)
-  - [Why](#why)
-  - [Requirements](#requirements)
-  - [Installation](#installation)
-  - [Usage](#usage)
-    - [Available templates](#available-templates)
-  - [How It Works](#how-it-works)
-  - [Configuration](#configuration)
-    - [`template.json` schema](#templatejson-schema)
-    - [Branch mapping](#branch-mapping)
-  - [Development](#development)
-  - [Contributing](#contributing)
-  - [License](#license)
+    - [Table of Contents](#table-of-contents)
+    - [Why](#why)
+    - [Requirements](#requirements)
+    - [Installation](#installation)
+    - [Usage](#usage)
+        - [Available templates](#available-templates)
+    - [How It Works](#how-it-works)
+    - [Configuration](#configuration)
+        - [`template.json` schema](#templatejson-schema)
+        - [Branch mapping](#branch-mapping)
+    - [Development](#development)
+    - [Contributing](#contributing)
+    - [License](#license)
 
 ---
 
@@ -79,14 +79,14 @@ The chosen template is downloaded and extracted into `./<project-name>`.
 
 ### Available templates
 
-| Type | Framework | Database | Branch |
-|---|---|---|---|
-| Frontend | React + Axios + TailwindCSS | — | `react` |
-| Backend | Express | MongoDB | `express-mongodb` |
-| Backend | Express | PostgreSQL | `express-postgresql` |
-| Full-Stack | Next.js | PostgreSQL | `next-postgresql` |
-| Full-Stack | Monorepo (React + Express) | — | `monorepo` |
-| Plugin | Chrome Extension | — | `chrome_plugin` |
+| Type       | Framework                   | Database   | Branch               |
+| ---------- | --------------------------- | ---------- | -------------------- |
+| Frontend   | React + Axios + TailwindCSS | —          | `react`              |
+| Backend    | Express                     | MongoDB    | `express-mongodb`    |
+| Backend    | Express                     | PostgreSQL | `express-postgresql` |
+| Full-Stack | Next.js                     | PostgreSQL | `next-postgresql`    |
+| Full-Stack | Monorepo (React + Express)  | —          | `monorepo`           |
+| Plugin     | Chrome Extension            | —          | `chrome_plugin`      |
 
 ## How It Works
 
@@ -104,14 +104,14 @@ No temporary ZIP files, no Git dependency, no shelling out.
 
 The prompt tree is driven entirely by `template.json`. Each node supports the following fields:
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `name` | `string` | ✅ | Display label shown in the prompt |
-| `value` | `string` | ✅ | Value passed to the branch resolver |
-| `description` | `string` | — | Prompt message for this selection level |
-| `color` | `string` | — | Terminal color for the label (`green`, `blue`, `cyan`, `magenta`, `red`, `yellow`…). Falls back to `green`. |
-| `choices` | `array` | — | Sub-options for this node. Omit to mark as a leaf (final selection). |
-| `next` | `object` | — | Nested selection level triggered after this choice is made. Key becomes part of the resolved branch name. |
+| Field         | Type     | Required | Description                                                                                                 |
+| ------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------- |
+| `name`        | `string` | ✅       | Display label shown in the prompt                                                                           |
+| `value`       | `string` | ✅       | Value passed to the branch resolver                                                                         |
+| `description` | `string` | —        | Prompt message for this selection level                                                                     |
+| `color`       | `string` | —        | Terminal color for the label (`green`, `blue`, `cyan`, `magenta`, `red`, `yellow`…). Falls back to `green`. |
+| `choices`     | `array`  | —        | Sub-options for this node. Omit to mark as a leaf (final selection).                                        |
+| `next`        | `object` | —        | Nested selection level triggered after this choice is made. Key becomes part of the resolved branch name.   |
 
 **Multi-level value resolution:**  
 For nested selections, the final branch value is assembled as `parentValue-childValue` (e.g. `express` + `mongodb` → `express-mongodb`). The top-level category key (`frontend`, `backend`, etc.) is not included.
@@ -136,7 +136,7 @@ For nested selections, the final branch value is assembled as `parentValue-child
                         "key": "database",
                         "name": "数据库",
                         "choices": [
-                            { "name": "MongoDB",    "value": "mongodb",    "color": "cyan"  },
+                            { "name": "MongoDB", "value": "mongodb", "color": "cyan" },
                             { "name": "PostgreSQL", "value": "postgresql", "color": "green" }
                         ]
                     }
@@ -156,7 +156,7 @@ const BRANCH_MAP: Record<string, string> = {
     react: 'react',
     'express-mongodb': 'express-mongodb',
     'express-postgresql': 'express-postgresql',
-    'next-postgresql': 'next-postgresql',
+    'next-postgresql': 'next-postgresql'
 };
 ```
 
@@ -164,19 +164,35 @@ Update `REPO_URL` and `BRANCH_MAP` in `src/main.ts` to point at your own templat
 
 ## Development
 
+Requires [Vite+](https://viteplus.dev) (`vp`) global CLI (automatically manages pnpm and Node.js).
+
 ```bash
 # Install dev dependencies (@clack/prompts is bundled at build time)
-bun install
+vp install
 
 # Run from source (no build step needed)
-bun run dev
+vp run dev
+# or directly via vpx:
+vpx src/main.ts
 
-# Type check
-bun run typecheck
+# Format check, lint, and type check
+vp check
+vp check --fix
+vp lint
+vp fmt
 
-# Build for distribution → single-file dist/main.js (zero runtime deps)
-bun run build
+# Check and build for distribution → single-file dist/main.js (zero runtime deps)
+vp run build
+# or package directly:
+vp pack
 ```
+
+**Toolchain:**
+
+- **Unified config:** Packaging (`pack`), testing (`test`), formatting (`fmt`), linting (`lint`), and staged checks (`staged`) are all configured in [`vite.config.ts`](vite.config.ts).
+- **Git Hooks (`.vite-hooks/`):**
+    - `pre-commit`: runs `vp staged` and `vp check --no-fmt`.
+    - `commit-msg`: enforces Conventional Commits format.
 
 **Source layout:**
 
